@@ -79,7 +79,6 @@ return {
         vim.keymap.set("n", "<leader>pa", "<cmd>Persisted start<cr>", { desc = "[P]ersisted st[a]rt" })
         vim.keymap.set("n", "<leader>po", "<cmd>Persisted stop<cr>", { desc = "[P]ersisted st[o]p" })
         vim.keymap.set("n", "<leader>ps", "<cmd>Persisted save<cr>", { desc = "[P]ersisted [s]ave" })
-        vim.keymap.set("n", "<leader>pl", "<cmd>Persisted select<cr>", { desc = "[P]ersisted [l]ist" })
         vim.keymap.set("n", "<leader>pm", "<cmd>Telescope persisted<cr>", { desc = "[P]ersisted [m]anage" })
     end,
 }
