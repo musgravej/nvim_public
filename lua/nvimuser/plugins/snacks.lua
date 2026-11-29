@@ -133,9 +133,9 @@ return {
 
         -- Snacks Picker
         {
-            "<leader>fc",
+            "<leader>fg",
             function() require("snacks").picker.files({ cwd = "~/.config/nvim/lua" }) end,
-            desc = "[F]ind [c]onfig file"
+            desc = "[F]ind confi[g] file"
         },
         { "<leader>fs", function() Snacks.picker.lsp_symbols() end, desc = "[F]ind document [s]ymbols" },
         { "<leader>eE", function() Snacks.explorer() end,           desc = "Snacks File [E]xplorer" },
