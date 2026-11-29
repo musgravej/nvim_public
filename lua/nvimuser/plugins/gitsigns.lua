@@ -30,7 +30,7 @@ return {
             map("n", "<leader>hr", gs.reset_hunk, "[H]unk [r]eset")
 
             -- Stage hunk
-            map("v", "<leader>hs", function()
+            map("x", "<leader>hs", function()
                 gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
             end, "[H]unk [s]tage")
 
