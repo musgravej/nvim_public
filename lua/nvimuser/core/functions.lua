@@ -8,14 +8,33 @@
 --
 
 
--- Set formattter commands from pyproject.toml
+local function run_ruff(commands, filepath)
+    if filepath == "" then
+        error("Ruff requires a file path")
+    end
+    for _, args in ipairs(commands) do
+        local command = vim.list_extend({ "ruff" }, args)
+        vim.list_extend(command, { "--", filepath })
+        local result = vim.system(command, { text = true }):wait()
+        if result.code ~= 0 then
+            error("Ruff failed: " .. result.stderr .. result.stdout)
+        end
+    end
+    vim.cmd.checktime()
+end
+
+vim.api.nvim_create_user_command('Ruff', function()
+    run_ruff({ { "check", "--select", "I", "--fix" }, { "format" } }, vim.fn.expand("%:p"))
+end, {})
 vim.api.nvim_create_user_command('Black', 'silent! | :!black %', {})
 vim.api.nvim_create_user_command('Isort', 'silent! | :!isort %', {})
+vim.api.nvim_create_user_command('Rsort', function()
+    run_ruff({ { "check", "--select", "I", "--fix" } }, vim.fn.expand("%:p"))
+end, {})
 --
 vim.api.nvim_create_user_command('Newbuff', 'silent! | :vsplit | enew', {})
 vim.api.nvim_create_user_command('Spelloff', 'setlocal nospell', {})
 vim.api.nvim_create_user_command('Spellon', 'setlocal spell spelllang=en_us', {})
--- vim.api.nvim_create_user_command('Flake', 'silent! | :!flake8 %', {})
 
 
 -- for use with conform plugin
@@ -28,7 +47,11 @@ vim.api.nvim_create_user_command("Format", function(args)
       ["end"] = { args.line2, end_line:len() },
     }
   end
-  require("conform").format({ async = true, lsp_format = "fallback", range = range })
+  if vim.bo.filetype == "python" then
+    vim.lsp.buf.format({ name = vim.g.python_lsp or "ruff", async = true, range = range })
+  else
+    require("conform").format({ async = true, lsp_format = "fallback", range = range })
+  end
 end, { range = true })
 
 -- remove whitespace on save
@@ -75,13 +98,15 @@ vim.keymap.set('n', '<leader>rd', function()
     end)
 end, { desc = "[D]elete [r]egister" })
 
+-- Organize imports and format a file with Ruff.
 vim.api.nvim_create_user_command(
-    'Setregister',
+    'Ruffformatfile',
     function(opts)
-        vim.cmd(":let @" .. opts.fargs[1] .. "=" .. opts.fargs[2])
+        run_ruff({ { "check", "--select", "I", "--fix" }, { "format" } }, opts.fargs[1])
     end,
-    { nargs = 1 }
+    { nargs = 1, complete = "file" }
 )
+
 
 -- Run iSort and Black on current buffer
 vim.api.nvim_create_user_command('Pyformat', function()
@@ -407,4 +432,55 @@ vim.api.nvim_create_user_command('UUID', function()
     local uuid = GenerateUUID()
     vim.api.nvim_put({ uuid }, 'c', true, true)
 end, {})
+
+local function select_next()
+	local vpos = vim.fn.getpos("v")
+	local cpos = vim.fn.getpos(".")
+
+	local lines = vim.fn.getregion(vpos, cpos, { type = "v" })
+	local selected = table.concat(lines, "\n")
+
+	if selected == "" then
+		return
+	end
+
+	local bounds = vim.fn.getregionpos(vpos, cpos, { type = "v", bounds = true })
+
+	local first = bounds[1][1]
+	local last = bounds[1][2]
+
+	local pattern = "\\C\\V"
+		.. table.concat(
+			vim.tbl_map(function(line)
+				return vim.fn.escape(line, "\\")
+			end, lines),
+			"\\n"
+		)
+
+	local found = vim.fn.searchpos(pattern, "Wn")
+
+	if found[1] == 0 then
+		return
+	end
+
+	vim.api.nvim_buf_set_extmark(0, vim.api.nvim_create_namespace("nvim.multicursor"), first[2] - 1, first[3] - 1, {})
+
+	local row, col = found[1], found[2]
+
+	vim.api.nvim_win_set_cursor(0, { row, col - 1 })
+	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>1q=v", true, false, true), "n", false)
+	local to_right = last[3] - first[3]
+	local to_down = last[2] - first[2]
+	if to_down > 0 then
+		vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(to_down .. "j", true, false, true), "n", false)
+	end
+	if to_right > 0 then
+		vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(to_right .. "l", true, false, true), "n", false)
+	end
+end
+
+-- select next match in visual selection
+vim.keymap.set("x", "<C-n>", select_next)
+
+-- zq* :
 
