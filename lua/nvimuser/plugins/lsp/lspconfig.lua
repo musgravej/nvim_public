@@ -124,61 +124,85 @@ return {
                     [vim.diagnostic.severity.ERROR] = "✘",
                     [vim.diagnostic.severity.INFO]  = "◉",
                     [vim.diagnostic.severity.WARN]  = ""
-                    -- [vim.diagnostic.severity.HINT]  = "󰠠 ",
-                    -- [vim.diagnostic.severity.ERROR] = " ",
-                    -- [vim.diagnostic.severity.INFO]  = " ",
-                    -- [vim.diagnostic.severity.WARN]  = " "
                 }
             }
         })
 
-        vim.lsp.config('pylsp', {
+        -- Uncomment for pylsp, install linters, lsp through Mason, uninstall others
+        -- :MasonInstall flake8 pylsp black isort
+        -- :MasonUninstall ruff ty
+        -- vim.lsp.config('pylsp', {
+        --     capabilities = capabilities,
+        --     filetypes = { "python" },
+        --     settings = {
+        --         pylsp = {
+        --             plugins = {
+        --                 autopep8 = { enabled = false },
+        --                 -- disable over use of ruff-lsp-server
+        --                 black = { enabled = true, line_length = 120 },
+        --                 -- disable over use of ruff-lsp-server
+        --                 flake8 = {
+        --                     enabled = true,
+        --                     maxLineLength = 120,
+        --                     ignore = { "E202", "E251", "E121", "E123", "E126", "E226", "E24", "E704", "E203", "W503" },
+        --                     hangClosing = false,
+        --                     maxComplexity = -1,
+        --                     select = { "E", "F", "I", "W" },
+        --                     exclude = { "migrations", "env" }
+        --                 },
+        --                 jedi_completion = {
+        --                     enabled = true,
+        --                     -- auto fills parameters in functions move in insert mode <Tab>, <S-Tab>
+        --                     include_params = true,
+        --                     -- include_params = false,
+        --                     eager = false,
+        --                     fuzzy = true,
+        --                 },
+        --                 jedi_hover = { enabled = true },
+        --                 jedi_references = { enabled = true },
+        --                 jedi_signature_help = { enabled = true },
+        --                 jedi_symbols = { enabled = true },
+        --                 mccabe = { enabled = false },
+        --                 preload = { enabled = true },
+        --                 pycodestyle = {
+        --                     enabled = false,
+        --                     maxLineLength = 120,
+        --                     ignore = { "E202", "E251", "E121", "E123", "E126", "E226", "E24", "E704", "E203", "W503" },
+        --                 },
+        --                 pydocstyle = { enabled = false },
+        --                 pyflakes = { enabled = false },
+        --                 pylint = { enabled = false },
+        --                 pylsp_mypy = { enabled = false },
+        --                 rope_autoimport = { enabled = false },
+        --                 rope_completion = { enabled = false },
+        --                 ruff = { enabled = false },
+        --                 yapf = { enabled = false },
+        --             },
+        --         },
+        --     }
+        -- })
+        -- vim.lsp.enable('pylsp')
+
+        -- Uncomment for ruff, Install linters, lsp through Mason, uninstall others
+        -- :MasonUninstall flake8 pylsp black isort
+        -- :MasonInstall ruff ty
+        vim.lsp.config('ruff', {
             capabilities = capabilities,
-            filetypes = { "python" },
-            settings = {
-                pylsp = {
-                    plugins = {
-                        autopep8 = { enabled = false },
-                        black = { enabled = true, line_length = 120 },
-                        flake8 = {
-                            enabled = true,
-                            maxLineLength = 120,
-                            ignore = { "E202", "E251", "E121", "E123", "E126", "E226", "E24", "E704", "E203", "W503" },
-                            hangClosing = false,
-                            maxComplexity = -1,
-                            select = { "E", "F", "I", "W" },
-                            exclude = { "migrations", "env" }
-                        },
-                        jedi_completion = {
-                            enabled = true,
-                            -- auto fills parameters in functions move in insert mode <Tab>, <S-Tab>
-                            include_params = true,
-                            -- include_params = false,
-                            eager = false,
-                            fuzzy = true,
-                        },
-                        jedi_hover = { enabled = true },
-                        jedi_references = { enabled = true },
-                        jedi_signature_help = { enabled = true },
-                        jedi_symbols = { enabled = true },
-                        mccabe = { enabled = false },
-                        preload = { enabled = true },
-                        pycodestyle = {
-                            enabled = false,
-                            maxLineLength = 120,
-                            ignore = { "E202", "E251", "E121", "E123", "E126", "E226", "E24", "E704", "E203", "W503" },
-                        },
-                        pydocstyle = { enabled = false },
-                        pyflakes = { enabled = false },
-                        pylint = { enabled = false },
-                        pylsp_mypy = { enabled = false },
-                        rope_autoimport = { enabled = false },
-                        rope_completion = { enabled = false },
-                        yapf = { enabled = false },
-                    },
-                },
-            }
+            on_init = function(client)
+                -- Let Pylsp provide Python hover docs so Noice doesn't report empty Ruff replies.
+                client.server_capabilities.hoverProvider = false
+            end,
         })
+        vim.lsp.enable('ruff')
+
+        vim.lsp.config('ty', {
+            settings = {
+                ty = {
+                    configurationFile = vim.fn.stdpath("config") .. "/ty.toml",
+                },
+            },
+        })
+        vim.lsp.enable('ty')
 
         vim.lsp.config('ts_ls', {
             settings = {
