@@ -1,5 +1,13 @@
 # Neovim Configuration Changelog
 
+## [2026-11-29] - Update for Ruff, ty
+
+### Use Ruff, ty over Black, iSort, Flake8 pylsp
+* Discontinued use of Black, iSort, Flake8 integration in lsp for Ruff, ty.
+* Follow comments in `lua/nvimuser/plugins/lsp/lspconfig.lua` for Ruff and ty.
+* Updated `lua/nvimuser/core/multicursor.lua` for multicursor helper functions and keymaps.
+* Updated `lua/nvimuser/custom_plugins/grep_search.lua` for better grep search experience.
+
 ## [2026-10-30] - Updates for Neovim 0.13 Compatibility
 
 ### Neovim 0.13 Multicursor
