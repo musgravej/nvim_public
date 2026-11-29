@@ -1,12 +1,29 @@
 [tool.isort]
 combine_as_imports = true
 include_trailing_comma = true
+# known_first_party = []
 line_length = 120
 lines_after_imports = 2
 multi_line_output = 3
 order_by_type = false
+skip_glob = ["*/fixtures/*"]
 
 [tool.black]
 line-length = 120
-target-version = ["py311"]
+target-version = ["py313"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["migrations", "env", "*/fixtures/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E202", "E251", "E203"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+# known-first-party = []
+lines-after-imports = 2
+order-by-type = false
 
