@@ -1,7 +1,7 @@
 return {
     "ThePrimeagen/harpoon",
     dependencies = { "nvim-lua/plenary.nvim" },
-    enabled = false,
+    -- enabled = false,
     branch = "harpoon2",
     config = function()
         require("harpoon"):setup()
@@ -42,25 +42,27 @@ return {
             }):find()
         end
 
-        vim.keymap.set("n", "<C-e>", function() toggle_telescope(harpoon:list()) end,
-            { desc = "Open harpoon window" })
+        -- vim.keymap.set("n", "<C-e>", function() toggle_telescope(harpoon:list()) end, { desc = "Open harpoon window" })
     end,
 
+    -- from harpoon picker, `dd` to remove file from harpoon list
     keys = {
-        { "<leader>ha", function() require("harpoon"):list():add() end,                                                 desc = "harpoon add file", },
-        { "<leader>hx", function() require("harpoon"):list():remove() end,                                              desc = "harpoon remove file", },
-        { "<leader>hm", function()
-            local harpoon = require("harpoon")
-            harpoon.ui:toggle_quick_menu(harpoon:list())
-        end,                                                                                                            desc = "harpoon quick menu", },
-        { "<leader>h1", function() require("harpoon"):list():select(1) end,                                             desc = "harpoon to file 1", },
-        { "<leader>h2", function() require("harpoon"):list():select(2) end,                                             desc = "harpoon to file 2", },
-        { "<leader>h3", function() require("harpoon"):list():select(3) end,                                             desc = "harpoon to file 3", },
-        { "<leader>h4", function() require("harpoon"):list():select(4) end,                                             desc = "harpoon to file 4", },
-        { "<leader>h5", function() require("harpoon"):list():select(5) end,                                             desc = "harpoon to file 5", },
-        -- { "<leader>hk", function() require("harpoon"):list():next() end, desc = "harpoon next in harpoon list", },
-        -- { "<leader>hj", function() require("harpoon"):list():prev() end, desc = "harpoon next in harpoon list", },
-        { "<leader>k",  function() require("harpoon"):list():next() end,                                                desc = "harpoon next in harpoon list", },
-        { "<leader>j",  function() require("harpoon"):list():prev() end,                                                desc = "harpoon previous in harpoon list", },
+        { "<leader>ha", function() require("harpoon"):list():add() end,    desc = "harpoon add file", },
+        { "<leader>hx", function() require("harpoon"):list():remove() end, desc = "harpoon remove file", },
+        {
+            "<leader>hm",
+            function()
+                local harpoon = require("harpoon")
+                harpoon.ui:toggle_quick_menu(harpoon:list())
+            end,
+            desc = "harpoon quick menu",
+        },
+        { "<leader>h1", function() require("harpoon"):list():select(1) end, desc = "harpoon to file 1", },
+        { "<leader>h2", function() require("harpoon"):list():select(2) end, desc = "harpoon to file 2", },
+        { "<leader>h3", function() require("harpoon"):list():select(3) end, desc = "harpoon to file 3", },
+        { "<leader>h4", function() require("harpoon"):list():select(4) end, desc = "harpoon to file 4", },
+        { "<leader>h5", function() require("harpoon"):list():select(5) end, desc = "harpoon to file 5", },
+        { "<C-S-0>",  function() require("harpoon"):list():next() end,    desc = "harpoon next in harpoon list", },
+        { "<C-S-9>",  function() require("harpoon"):list():prev() end,    desc = "harpoon previous in harpoon list", },
     },
 }
