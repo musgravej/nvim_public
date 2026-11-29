@@ -25,6 +25,20 @@ return {
 
         opts = {
             automatic_installation = true, -- not the same as ensure_installed
+            automatic_enable = {
+                "bashls",
+                "cmake",
+                "cssls",
+                "html",
+                "jsonls",
+                "lua_ls",
+                -- "pylsp",
+                -- "ruff",
+                "terraformls",
+                "tofu_ls",
+                "ts_ls",
+                -- "ty",
+            },
             -- Installed through Mason from LSP list
             ensure_installed = {
                 "bashls",
@@ -33,14 +47,18 @@ return {
                 "html",
                 "jsonls",
                 "lua_ls",
-                "pylsp",
+                -- "pylsp",
+                -- "ruff",
                 "terraformls",
                 "tofu_ls",
                 "ts_ls",
+                -- "ty",
             }
             -- Install manually through Mason UI, from Linter or Formatter list
-            -- :MasonInstall bash-language-server black cmake-language-server css-lsp fixjson flake8
-            -- :MasonInstall html-lsp isort json-lsp lua-language-server prettier python-lsp-server
+            -- :MasonInstall black isort flake8
+            -- :MasonInstall ruff ty
+            -- :MasonInstall bash-language-server cmake-language-server css-lsp fixjson
+            -- :MasonInstall html-lsp json-lsp lua-language-server prettier python-lsp-server
             -- :MasonInstall sqlls terraform terraform-ls tflint tofu-ls typescript-language-server
         },
         dependencies = {
