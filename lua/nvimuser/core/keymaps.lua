@@ -21,10 +21,9 @@ vim.keymap.set('n', '<leader>www', [[<Cmd>w<CR>]], { desc = "write file" })
 
 vim.keymap.set('n', '<leader>wwb', function()
   vim.cmd('w')
-  vim.cmd('silent! !black ' .. vim.fn.expand('%'))
-  vim.cmd('edit!')
+  vim.cmd('Pyformat')
   vim.cmd('w')
-end, { silent = true, desc = 'Save file with Black' })
+end, { silent = true, desc = 'Save file with Ruff' })
 
 -- Completion scanning (related to insert-mode behavior)
 -- On complete, do not scan included files (i) or tags (t)
