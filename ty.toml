@@ -1,0 +1,5 @@
+[rules]
+missing-attribute = "ignore"
+
+[analysis]
+# allowed-unresolved-imports = []
