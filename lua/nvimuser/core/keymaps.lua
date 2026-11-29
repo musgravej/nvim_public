@@ -206,8 +206,8 @@ if vim.fn.has("mac") == 1 then
     keymap.set("n", "<leader>cf", 'mzG$"*ygg `z', { desc = "Copy entire file" })
     keymap.set("v", "<leader>cf", 'mzG$"*ygg `z', { desc = "Copy entire file" })
 
-    keymap.set("n", "<leader>pl", 'o<Esc>"*p', { desc = "Paste line below from clipboard" })
-    keymap.set("n", "<leader>Pl", 'O<Esc>"*p', { desc = "Paste line above from clipboard" })
+    keymap.set("n", "<leader>pu", 'o<Esc>"*p', { desc = "Paste line below from clipboard" })
+    keymap.set("n", "<leader>pU", 'O<Esc>"*p', { desc = "Paste line above from clipboard" })
 else
     -- Linux: uses "+ (X11 clipboard) instead of "*
     keymap.set("n", "<leader>cL", '"+yy', { desc = "Copy line to clipboard, with CRLF" })
@@ -224,34 +224,39 @@ else
     keymap.set("n", "<leader>cf", 'mzG$"+ygg `z', { desc = "Copy entire file" })
     keymap.set("v", "<leader>cf", 'mzG$"+ygg `z', { desc = "Copy entire file" })
 
-    keymap.set("n", "<leader>pl", 'o<Esc>"+p', { desc = "Paste line below from clipboard" })
-    keymap.set("n", "<leader>Pl", 'O<Esc>"+p', { desc = "Paste line above from clipboard" })
+    keymap.set("n", "<leader>pu", 'o<Esc>"+p', { desc = "Paste line below from clipboard" })
+    keymap.set("n", "<leader>pU", 'O<Esc>"+p', { desc = "Paste line above from clipboard" })
 end
 
 -- ─── Diff ───────────────────────────────────────────────────────────────────
 
-vim.keymap.set("n", "<leader>bd", ":diffthis<CR>", { desc = "Enable diff mode for this buffer", silent = true })
-vim.keymap.set("n", "<leader>bO", ":diffoff!<CR>", { desc = "Disable diff mode for all buffers", silent = true })
-vim.keymap.set("n", "<leader>bo", ":diffoff<CR>", { desc = "Disable diff mode for this buffer", silent = true })
-vim.keymap.set("n", "<leader>bp", ":diffput<CR>", { desc = "Put diff to other buffer", silent = true })
-vim.keymap.set("n", "<leader>bg", ":diffget<CR>", { desc = "Get diff from other buffer", silent = true })
+vim.keymap.set("n", "<leader>bd", ":diffthis<CR>", { desc = "[B]uffer [d]iff enable", silent = true })
+vim.keymap.set("n", "<leader>bO", ":diffoff!<CR>", { desc = "[B]uffer diff [O]ff for all buffers", silent = true })
+vim.keymap.set("n", "<leader>bo", ":diffoff<CR>", { desc = "[B]uffer diff [o]ff for this buffer", silent = true })
+vim.keymap.set("n", "<leader>bp", ":diffput<CR>", { desc = "[B]uffer diff [p]ut to other buffer", silent = true })
+vim.keymap.set("n", "<leader>bg", ":diffget<CR>", { desc = "[B]uffer diff [g]et from other buffer", silent = true })
 
 -- ─── Diagnostics ────────────────────────────────────────────────────────────
 
 vim.keymap.set("n", "<leader>lv", function()
     local new_config = not vim.diagnostic.config().virtual_lines
     vim.diagnostic.config({ virtual_lines = new_config })
-end, { desc = "Toggle diagnostic virtual lines" })
+end, { desc = "[L]SP toggle diagnostic [v]irtual lines" })
 
 vim.keymap.set("n", "<leader>lt", function()
     local new_config = not vim.diagnostic.config().virtual_text
     vim.diagnostic.config({ virtual_text = new_config })
-end, { desc = "Toggle diagnostic virtual text" })
+end, { desc = "[L]SP toggle diagnostic [t]ext" })
+
+vim.keymap.set("n", "<leader>ll", function()
+    local enabled = vim.diagnostic.is_enabled({ bufnr = 0 })
+    vim.diagnostic.enable(not enabled, { bufnr = 0 })
+end, { desc = "[L]SP toggle diagnostic [l]inting" })
 
 -- ─── Misc / Utility ─────────────────────────────────────────────────────────
 
 keymap.set("n", "<leader>sf", ":source %<CR>", { desc = "Source current file", silent = true })
-keymap.set("n", "<leader>sp", ":FzfLua spell_suggest<CR>", { desc = "Spell suggestions", silent = true })
+keymap.set("n", "<leader>sp", ":FzfLua spell_suggest<CR>", { desc = "[S][p]ell suggestions", silent = true })
 keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame" })
 
 -- Blink completion auto-show toggle
