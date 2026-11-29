@@ -8,6 +8,21 @@ return {
         -- set keymaps
         local keymap = vim.keymap -- for conciseness
 
+        vim.keymap.set(
+            "n",
+            "<leader>ft",
+            function()
+                local dir = vim.fn.expand("%:p:h")
+                require("todo-comments.fzf").todo(
+                    {
+                        cwd = dir,
+                        query = vim.fn.expand("%:t"),
+                    }
+                )
+            end,
+            { desc = "[F]ind file [t]odos" }
+        )
+
         keymap.set("n", "]t", function()
             todo_comments.jump_next()
             vim.defer_fn(function()
@@ -21,6 +36,8 @@ return {
                 vim.cmd("normal! zz")
             end, 10)
         end, { desc = "Previous todo comment" })
+
+        keymap.set("n", "<leader>fT", "<cmd>TodoFzfLua<cr>", { desc = "[F]ind [T]odos" })
 
         -- TODO: sample todo
         -- FIX: sample fix
