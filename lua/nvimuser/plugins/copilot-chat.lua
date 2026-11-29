@@ -63,8 +63,8 @@ return {
             auto_fold = true, -- Automatically folds non-assistant messages
         },
         -- See Commands section for default commands if you want to lazy load on them
-        vim.keymap.set({ "n", "v" }, "<leader>oc", "<cmd>CopilotChat<cr>", { desc = "[O]pen [c]opilot chat" }),
-        vim.keymap.set({ "n", "v" }, "<leader>oC", "<cmd>CopilotChatClose<cr>", { desc = "[O]pen [C]lose copilot chat" }),
-        vim.keymap.set({ "n", "v" }, "<leader>ot", "<cmd>CopilotChatToggle<cr>", { desc = "[O]pen [t]oggle copilot chat" }),
+        vim.keymap.set({ "n", "x" }, "<leader>oc", "<cmd>CopilotChat<cr>", { desc = "[O]pen [c]opilot chat" }),
+        vim.keymap.set({ "n", "x" }, "<leader>oC", "<cmd>CopilotChatClose<cr>", { desc = "[O]pen [C]lose copilot chat" }),
+        vim.keymap.set({ "n", "x" }, "<leader>ot", "<cmd>CopilotChatToggle<cr>", { desc = "[O]pen [t]oggle copilot chat" }),
     },
 }
